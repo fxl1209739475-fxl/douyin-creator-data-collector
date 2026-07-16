@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "抖音经营数据采集器",
+  "version": "0.4.0",
+  "description": "在抖音创作者中心 / 巨量千川 / 抖店后台抓取你自己账号的后台数据(经营·投放·货款结算)，并采集自家抖店评价与竞品商品评论，发送到流量引擎系统做 AI 分析。仅采集你登录浏览到的数据。",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://creator.douyin.com/*",
+    "https://*.douyin.com/*",
+    "https://*.jinritemai.com/*",
+    "https://*.taobao.com/*",
+    "https://*.tmall.com/*",
+    "https://*.tmall.hk/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://creator.douyin.com/*",
+        "https://*.douyin.com/*",
+        "https://*.jinritemai.com/*",
+        "https://*.taobao.com/*",
+        "https://*.tmall.com/*",
+        "https://*.tmall.hk/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://creator.douyin.com/*",
+        "https://*.douyin.com/*",
+        "https://*.jinritemai.com/*",
+        "https://*.taobao.com/*",
+        "https://*.tmall.com/*",
+        "https://*.tmall.hk/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "抖音经营数据采集器"
+  }
+}

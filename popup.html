@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px -apple-system, "PingFang SC", sans-serif; width: 320px; padding: 14px; background: #1a1d27; color: #e2e8f0; margin: 0; }
+  h3 { margin: 0 0 10px; font-size: 15px; }
+  label.fld { font-size: 12px; color: #94a3b8; display: block; margin-top: 8px; }
+  input[type=text], input[type=url] { width: 100%; box-sizing: border-box; padding: 7px 9px; margin-top: 4px; background: #0e1119; border: 1px solid #2d3148; border-radius: 7px; color: #e2e8f0; font-size: 12px; }
+  .modes { margin: 12px 0 6px; padding: 10px; background: #0e1119; border: 1px solid #2d3148; border-radius: 8px; }
+  .modes .t { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .mode { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; cursor: pointer; }
+  .mode input { width: 16px; height: 16px; }
+  #startbtn { width: 100%; padding: 11px; margin-top: 10px; border: none; border-radius: 8px; background: #0d2f24; color: #34d399; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .st { font-size: 12px; color: #94a3b8; margin-top: 10px; padding: 8px 10px; background: #0e1119; border: 1px solid #2d3148; border-radius: 7px; min-height: 18px; line-height: 1.5; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btns button { flex: 1; padding: 7px; border: none; border-radius: 7px; color: #fff; cursor: pointer; font-size: 12px; }
+  #save { background: #3730a3; } #test { background: #334155; }
+  .hint { font-size: 11px; color: #64748b; margin-top: 10px; line-height: 1.6; }
+  b { color: #cbd5e1; }
+</style>
+</head>
+<body>
+  <h3>🍪 抖音数据采集器</h3>
+
+  <label class="fld">系统地址</label>
+  <input type="url" id="base" placeholder="http://localhost:8000">
+  <label class="fld">上报 token（系统「经营分析」页生成后粘贴）</label>
+  <input type="text" id="token" placeholder="dyk_...">
+
+  <div id="platform" style="font-size:12px;color:#a5b4fc;margin-top:10px;padding:7px 9px;background:#0e1119;border:1px solid #2d3148;border-radius:7px">📍 当前页面：检测中…</div>
+
+  <div class="modes">
+    <div class="t">① 勾选这次要扒什么：</div>
+    <label class="mode"><input type="checkbox" id="m-creator"> 📊 作品 / 经营数据（创作者中心）</label>
+    <label class="mode"><input type="checkbox" id="m-qianchuan"> 💰 千川投放数据</label>
+    <label class="mode"><input type="checkbox" id="m-review"> 💬 商品评论 / 评价</label>
+  </div>
+
+  <button id="startbtn">▶ 开始采集</button>
+  <div class="st" id="status">○ 未开始</div>
+
+  <div class="btns">
+    <button id="save">保存配置</button>
+    <button id="test">测试连接</button>
+  </div>
+
+  <div class="hint">
+    ② 点「开始采集」后，<b>翻页 / 往下滚 / 切筛选</b>，让数据重新加载才抓得到（刷新页面会自动停止采集，需重新点开始）：<br>
+    · 作品/经营 → <b>creator.douyin.com</b><br>
+    · 千川 → <b>qianchuan.jinritemai.com</b><br>
+    · 评论 → 抖店<b>评价管理</b> / 抖音<b>商品评论区</b><br>
+    评论页右下角有悬浮窗显示进度，可拖动、可收起。
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
